@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  db:
+    image: mongo:6.0
+    container_name: todo-db
+    restart: always
+    ports:
+      - "127.0.0.1:27018:27017" # Restrict MongoDB host binding to localhost for security (port 27018 to avoid conflicts)
+    volumes:
+      - mongo-data:/data/db
+
+  backend:
+    build: ./backend
+    container_name: todo-backend
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - MONGODB_URI=mongodb://db:27017/todo
+      - FRONTEND_URL=http://localhost:8080
+    depends_on:
+      - db
+
+  frontend:
+    build: ./frontend
+    container_name: todo-frontend
+    restart: always
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  mongo-data:
