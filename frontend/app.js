@@ -1,7 +1,7 @@
 // Determine API Base URL based on where the frontend is running
 const API_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
   ? 'http://127.0.0.1:3000'
-  : 'YOUR_RENDER_BACKEND_URL'; // Will be replaced in CD step
+  : 'https://ci-cd-1-xmnj.onrender.com'; // Deployed Render backend URL
 
 // DOM Elements
 const taskForm = document.getElementById('todo-form');
